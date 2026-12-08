@@ -16,3 +16,10 @@ venv/
 
 # SDR recordings
 *.pcm
+# BPSK experiment outputs
+experiments/bpsk/output/
+experiments/bpsk/output_iq/
+experiments/bpsk/demo/
+experiments/bpsk/demo_iq/
+experiments/bpsk/output2/
+experiments/bpsk/output_iq2/
