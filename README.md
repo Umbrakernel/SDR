@@ -214,3 +214,34 @@ SDR/
 **SDR · ADALM-Pluto · SoapySDR**
 
 </div>
+
+---
+
+## Эксперимент BPSK
+
+В проект добавлен отдельный эксперимент двоичной фазовой манипуляции (BPSK).
+Он не заменяет исходную программу `sdr` и лабораторные материалы: для BPSK
+создаются отдельные исполняемые файлы `sdr_bpsk` и `bpsk_generate`.
+
+Подробное описание параметров, формирования сигнала, согласованной фильтрации,
+проверки без оборудования и запуска на двух ADALM-Pluto находится в
+[`experiments/bpsk/README.md`](experiments/bpsk/README.md).
+
+Сборка всех трёх программ из корня репозитория:
+
+```bash
+cmake -S . -B build
+cmake --build build -j2
+```
+
+Проверка генератора и DSP без SDR-платы:
+
+```bash
+./build/bpsk_generate tx_bpsk.pcm 100
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+Запись `tx_bpsk.pcm` не добавляется в Git благодаря правилу `*.pcm` в
+`.gitignore`. Не добавляй в репозиторий виртуальное окружение `.venv/` или
+каталог сборки `build/`.
